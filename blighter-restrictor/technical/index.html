@@ -57,7 +57,7 @@
 <div class="content">
 <!-- DRAFT: taken from the README; trim or expand as you like. -->
 <section id="how"><h2>How it works</h2>
-<p>The parent app connects to each child PC over SSH with a password, as a dedicated <code>blighter</code> account. On the child PC, Squid listens on <code>127.0.0.1:3128</code> and filters by domain name. A firewall limits the child's account to Squid, DNS and UDP 50000-65535 (Discord voice and video).</p>
+<p>The parent app connects to each child PC over SSH with a password, as a dedicated <code>blighter</code> account. On the child PC, Squid listens on <code>127.0.0.1:3128</code> and filters by domain name. A firewall limits the child's account to Squid, DNS and UDP 1541-1544, 19294-19344 and 50000-65535 (Discord voice and video).</p>
 <ul>
 <li>HTTPS is not decrypted, so the log shows domains, not pages.</li>
 <li>Two modes: allow all and block some, or block all and allow some. Both lists are kept.</li>
