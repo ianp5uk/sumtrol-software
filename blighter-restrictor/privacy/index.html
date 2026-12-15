@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  blighter-restrictor/privacy/index.html - Blighter Restrictor privacy policy (also PRIVACY.md in the app repository; keep the two the same).
+  Plain HTML: edit the words directly between the tags. The header and footer
+  are repeated on every page, so a change there needs making on each page.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blighter Restrictor: privacy policy</title>
+<meta name="description" content="What Blighter Restrictor collects, where it is kept, and who can see it.">
+<link rel="canonical" href="https://software.sumtrol.uk/blighter-restrictor/privacy/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1f23" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Blighter Restrictor: privacy policy">
+<meta property="og:description" content="What Blighter Restrictor collects, where it is kept, and who can see it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.sumtrol.uk/blighter-restrictor/privacy/">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Sumtrol Software</a>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Main">
+        <div class="menu">
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="apps-menu">Apps <span aria-hidden="true">▾</span></button>
+          <ul class="menu-list" id="apps-menu" hidden>
+            <li><a href="../../blighter-restrictor/" aria-current="page">Blighter Restrictor</a></li>
+            <li><a href="../../xtweetdelete/">XTweetDelete</a></li>
+            <li><a href="../../ballisto/">Ballisto</a></li>
+            <li class="menu-all"><a href="../../">All apps</a></li>
+          </ul>
+        </div>
+        <a href="../../about/" data-about>About</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme="system" aria-pressed="true">System</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumbs"><a href="../../">Apps</a> / <a href="../">Blighter Restrictor</a> / Privacy policy</p>
+<div class="app-hero"><img class="app-icon" src="../../assets/img/blighter-icon.svg" alt="" width="80" height="80">
+<div><h1>Blighter Restrictor: privacy policy</h1><p class="meta">Free edition and Microsoft Store version</p></div></div>
+<div class="content">
+<p>Last updated: 15 December 2026. Applies to Blighter Restrictor 1.4.7 and later, on Windows and Linux, including the version from the Microsoft Store.</p>
+<h2>In short</h2>
+<p>Blighter Restrictor collects information about a child's web use so that their parent can see it and set limits. That information stays on your own computers: the child's PC and the parent's PC. <strong>None of it is sent to me (the developer), to Sumtrol, or to anyone else.</strong> There are no accounts, no adverts, no analytics and no tracking.</p>
+<h2>Who is responsible</h2>
+<p>Blighter Restrictor is written and published by Ian Packer, an individual developer. Because the app never sends me any data, the parent who installs and uses it is in charge of the information it collects on their own computers.</p>
+<h2>What the app collects and where it is kept</h2>
+<p><strong>On the child's PC</strong> (the "child component"):</p>
+<ul>
+<li><strong>Web activity:</strong> for each website visited, the time, the site's name (for secure HTTPS sites only the name, never the page or its contents), whether it was allowed or blocked, and how much data was transferred. It is recorded by the Squid web filter on that PC. On Windows the log starts afresh each day and the last 14 days are kept. On Ubuntu, the system's normal Squid log rotation applies.</li>
+<li><strong>Settings:</strong> the allow and block lists, the Controls settings (Filtered, Block all or Open all), the login times and the clock settings.</li>
+<li><strong>A record of the app's own actions</strong>, such as warnings shown, lock-outs, log-outs and clock corrections, so the parent can check what happened.</li>
+<li><strong>Nothing else:</strong> no passwords typed by the child, no messages, no screenshots, no keystrokes, no location and no file contents.</li>
+</ul>
+<p><strong>On the parent's PC</strong> (the parent app):</p>
+<ul>
+<li><strong>The list of children's PCs:</strong> a name you choose, the PC's network address, the admin account name and the PC's security key (SSH identity). On Windows this is in <code>%APPDATA%\BlighterRestrictor</code> (for the Microsoft Store version, Windows keeps it in that app's own private copy of this folder); on Linux in <code>~/.config/blighter-restrictor</code>.</li>
+<li><strong>The admin passwords</strong> for those PCs, kept in your system's own password store (Windows Credential Manager, or the Linux keyring), not in a plain file.</li>
+<li><strong>Your app settings</strong>, such as text size and the last filter lists.</li>
+<li><strong>Web activity</strong> read from a child's PC is kept in the app's memory only while it is open. It is not saved on the parent's PC.</li>
+</ul>
+<h2>How the information moves</h2>
+<p>Blighter Restrictor is designed for, and should only be used on, a <strong>private home network</strong> behind a home router, with the parent's PC and the children's PCs on the same network.</p>
+<p>The parent app reads information from the child's PC, and sends settings to it, over <strong>SSH</strong>, an encrypted connection, directly between the two PCs on your home network. To find a child's PC whose network address has changed, the parent app looks for it on your home network only. No part of the app sends personal information over the internet; the only internet connection it makes itself is the child PC asking a time server for the correct time.</p>
+<h2>Who can see it</h2>
+<ul>
+<li><strong>The parent</strong>, using the parent app with the child PC's admin password.</li>
+<li><strong>Anyone with administrator access to the child's PC</strong>, who can read the files Blighter keeps there.</li>
+<li><strong>Not the developer, not Sumtrol and not Microsoft.</strong> I can't see, access or recover any of it.</li>
+</ul>
+<h2>Your control over it</h2>
+<ul>
+<li>You decide which PCs are monitored, and you can change the filters, Controls and login times at any time.</li>
+<li><strong>Removing the child component</strong> from a child's PC (Windows: Settings → Apps; Ubuntu: <code>sudo blighter-setup --remove</code> or <code>sudo apt remove blighter-child</code>) deletes Blighter's settings there and puts the PC's own settings back. It also offers to delete the web activity log (the default is yes). If you keep it, it stays until you delete it (Windows: <code>C:\Squid\var\log\squid</code>; Ubuntu: <code>/var/log/squid</code>).</li>
+<li><strong>Removing a child</strong> in the parent app deletes that PC's entry and its stored password. Uninstalling the parent app removes the app. Its settings folder (above) can be deleted to remove the list of children.</li>
+</ul>
+<h2>Children</h2>
+<p>The app is designed for parents and guardians monitoring their own children's PCs. Please tell your children that their web use is recorded and limited, and why. Only use it on PCs you own or are responsible for.</p>
+<h2>The website and downloads</h2>
+<p>This policy covers the app itself. Downloads are hosted on GitHub, and the Microsoft Store version is delivered by Microsoft; their own privacy terms apply to those services. The software.sumtrol.uk website uses no analytics or tracking cookies (it only remembers your light/dark choice in your own browser). The optional Ko-fi donation button loads from Ko-fi.</p>
+<h2>Changes</h2>
+<p>If a future version collects anything new, or sends anything off your computers, this policy will be updated first, and the change noted here with its date.</p>
+<h2>Contact</h2>
+<p>Questions or concerns: email <a href="mailto:ianp5@pm.me">ianp5@pm.me</a>, or open an issue at <a href="https://github.com/ianp5uk/blighter-restrictor/issues">https://github.com/ianp5uk/blighter-restrictor/issues</a>.</p>
+<p class="tech-link"><a href="../">Back to Blighter Restrictor</a></p>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Free software by Ian Packer.</span>
+    <span><a href="../../about/" data-about>About and contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
