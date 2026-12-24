@@ -284,7 +284,7 @@ BlighterChild-Setup-1.4.8.exe /VERYSILENT /SUPPRESSMSGBOXES /CHILD=<username>
 | /CHILD=\<username\> | The child's account. Required for a silent install |
 | /KEEPPASSWORD | Keeps the existing `blighter` password. This is what happens anyway on an upgrade, unless BLIGHTER_ADMIN_PASSWORD is set. Not for a first install, as there is no password to keep |
 | /NOPRIVATE | Does not mark the home network as Private. By default a Public network is changed to Private, which the parent app needs to connect |
-| /REPLACESQUID | Replaces a Squid proxy that another program installed, after saving its settings. By default setup stops and changes nothing if it finds one. Not needed to upgrade Blighter's own Squid |
+| /REPLACESQUID | Replaces a Squid proxy that another program installed, after saving its settings. Without this switch, a silent install will stop and change nothing if it finds one. Not needed to upgrade Blighter's own Squid |
 
 These four are Blighter's own and only work with a silent install. A new `blighter` account takes its password from BLIGHTER_ADMIN_PASSWORD.
 
@@ -298,7 +298,7 @@ Both are Inno Setup installers, so they also accept its standard options. The us
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | /KEEPPASSWORD | The blighter password is set from the BLIGHTER_ADMIN_PASSWORD environment variable. If that isn't set, an existing account keeps its password, but a new install stops with an error | An existing blighter account keeps its password      |
 | /NOPRIVATE    | A network Windows calls Public is changed to Private, which the parent app needs to connect                                                                                          | The network is left as it is                         |
-| /REPLACESQUID | If another program installed Squid, setup stops and changes nothing                                                                                                                  | That Squid is replaced, after its settings are saved |
+| /REPLACESQUID | If another program installed Squid, a silent install stops and changes nothing                                                                                                                  | That Squid is replaced, after its settings are saved |
 
 #### A typical silent upgrade would use:
 **NOTE:- The install can take quite a while and no progress is shown, up to 15 mins is possible:**
