@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<!--
+  blighter-restrictor/user-manual/index.html - Blighter Restrictor user manual.
+  MADE BY tools/build_manual.py from User_Manual.md: edit that file, not this one.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blighter Restrictor: user manual</title>
+<meta name="description" content="How to install and use Blighter Restrictor on Windows and Ubuntu.">
+<link rel="canonical" href="https://software.sumtrol.uk/blighter-restrictor/user-manual/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1f23" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Blighter Restrictor: user manual">
+<meta property="og:description" content="How to install and use Blighter Restrictor on Windows and Ubuntu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.sumtrol.uk/blighter-restrictor/user-manual/">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Sumtrol Software</a>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Main">
+        <div class="menu">
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="apps-menu">Apps <span aria-hidden="true">▾</span></button>
+          <ul class="menu-list" id="apps-menu" hidden>
+            <li><a href="../../blighter-restrictor/" aria-current="page">Blighter Restrictor</a></li>
+            <li><a href="../../xtweetdelete/">XTweetDelete</a></li>
+            <li><a href="../../ballisto/">Ballisto</a></li>
+            <li class="menu-all"><a href="../../">All apps</a></li>
+          </ul>
+        </div>
+        <a href="../../about/" data-about>About</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme="system" aria-pressed="true">System</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumbs"><a href="../../">Apps</a> / <a href="../">Blighter Restrictor</a> / <a href="../documentation/">Documentation</a> / User manual</p>
+<div class="app-hero"><img class="app-icon" src="../../assets/img/blighter-icon.svg" alt="" width="80" height="80">
+<div><h1>Blighter Restrictor (Free Version)</h1><p class="meta">Helping to keep children safe &amp; focused</p></div></div>
+<div class="layout">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+<li><a href="#what-is-it">What is it?</a></li>
+<li><a href="#how-does-it-work">How does it work?</a></li>
+<li class="sub"><a href="#limitations">Limitations</a></li>
+<li class="sub"><a href="#security">Security</a></li>
+<li class="sub"><a href="#pro-version">Pro Version</a></li>
+<li><a href="#installation">Installation</a></li>
+<li class="sub"><a href="#overview--installation-brief">Overview &amp; Installation Brief</a></li>
+<li class="sub"><a href="#installation-detail">Installation Detail</a></li>
+<li class="sub"><a href="#using-the-application">Using the application</a></li>
+<li><a href="#using-blighter-restrictor">Using Blighter Restrictor</a></li>
+<li class="sub"><a href="#filters">Filters</a></li>
+<li class="sub"><a href="#controls">Controls</a></li>
+<li class="sub"><a href="#activity">Activity</a></li>
+<li class="sub"><a href="#pc">PC</a></li>
+<li><a href="#upgrades">Upgrades</a></li>
+<li><a href="#geeky-stuff">Geeky stuff</a></li>
+<li class="sub"><a href="#windows-cli-commands">Windows CLI commands</a></li>
+<li class="sub"><a href="#linux-cli-commands">Linux CLI commands</a></li>
+</ol></nav>
+<div class="content manual">
+<figure class="shot"><img src="../../assets/img/Blocked_V1.4.7.webp" alt="Blighter Restrictor Web Filter Page" width="500" loading="lazy"></figure>
+<h2 id="what-is-it">What is it?</h2>
+<p>Blighter Restrictor is a 2 component application to help parents and guardians monitor and control the Internet access of their children. It will:</p>
+<ul>
+<li>
+<p>See what they are accessing</p>
+</li>
+<li>
+<p>Choose websites they should not visit &amp; block them</p>
+</li>
+<li>
+<p>Schedule times when they cannot logon</p>
+</li>
+<li>
+<p>Logout or shutdown their PC remotely and issue warnings.</p>
+</li>
+</ul>
+<h2 id="how-does-it-work">How does it work?</h2>
+<p>You install the parent application on your PC and the child application on the child’s PC. The parent app is your control interface. On the child’s system a proxy (Squid) is installed between your child and the Internet that reports to you. You can set filters via this proxy. The child’s system has a firewall and this is used in conjunction with the proxy to prevent bypassing the control. Communication between parent and child systems uses SSH.</p>
+<p>Effectively you tell the child’s system what it can or cannot access and when. If you see a dubious website in the activity log you can right click on it and add it to the list of blocked sites.</p>
+<p>It operates cross system. i.e., whatever combination of Ubuntu 26.04 or Windows 10/11 you have between yourself and your children.</p>
+<h3 id="limitations">Limitations</h3>
+<p>There are limits to the capability you should be aware of:</p>
+<ul>
+<li>
+<p>It is only available for Windows 10/11 and Ubuntu 26.04 operating systems at the time of writing. It may work on other Ubuntu or indeed other Debian based systems but it has not been tested.</p>
+</li>
+<li>
+<p>If you share a system with your child the free version won’t work well for the obvious reason; the child can’t be using it at the same time as you unless you are working together and then it’s unnecessary.</p>
+</li>
+<li>
+<p>If you have given your child administrator rights, they may find a way around the controls or even lock the system if they are clumsy trying to subvert it. You can downgrade them to a standard user.</p>
+</li>
+<li>
+<p>The child’s system must be running and attached to your network when you make changes to their access.</p>
+</li>
+<li>
+<p>It is intended for use on your home network only. However, controls you set will still be in effect if your child attaches to a school or public network but you will not be able to see or change anything until they are home.</p>
+</li>
+</ul>
+<h3 id="security">Security</h3>
+<p>There isn't a great deal of security. This app is designed for use on a safe home network. Do not use on open networks. It uses SSH which is relatively secure to make the connection between parent &amp; child but does not require 2 factor authentication. However, we recommend a good obscure password as your child may use their system (laptop?) away from home. Note that should they do this, whatever restrictions you applied will still be in place and removing them from a different network will not be straight forward if even possible.</p>
+<p>If your child is allowed to use an admin account they can subvert or uninstall Blighter Restrictor.</p>
+<h3 id="pro-version">Pro Version</h3>
+<p>A “Pro” version is in development that will lift some of the limitations and provide additional capability. This will be chargeable but attractively priced so you may want to look out for it.</p>
+<h2 id="installation">Installation</h2>
+<h3 id="overview--installation-brief">Overview &amp; Installation Brief</h3>
+<p>You can download all the component apps from <a href="https://software.sumtrol.uk/blighter-restrictor/">https://software.sumtrol.uk/blighter-restrictor/</a>. The parent app is also coming soon to Microsoft Store.</p>
+<p>It is recommended that you install the parent application first. This isn’t a show stopper but it ensures you are ready to control the child’s system as soon as you have installed that.</p>
+<p>Before installing on the child’s system, it is recommended that your child has a standard account, not one with administrator privileges. If you don’t know how to do this, simply ask your favourite AI or use a normal web search.</p>
+<p>From the child’s system, download the child app component from <a href="https://software.sumtrol.uk/blighter-restrictor/">https://software.sumtrol.uk/blighter-restrictor/</a> and install. Or you can of course download it on another system and transfer it.</p>
+<p>Answer the questions.</p>
+<p>Move back to the parent app and now add the child’s system to your interface using the “Add” button. You can use the IP address which should be something like 192.168.1.36, or use the “Find PCs…” button. Fill in the details required, test connection. You should now be connected and can have a look around at the interface.</p>
+<h3 id="installation-detail">Installation Detail</h3>
+<h4 id="graphical-detailed-installation---windows">Graphical Detailed Installation - Windows</h4>
+<h5 id="parental-app">Parental App</h5>
+<p>This is easy. Install on your machine, any type of account should work fine. You just install it nothing much to do.</p>
+<ol>
+<li>
+<p>Download from <a href="https://software.sumtrol.uk/blighter-restrictor">https://software.sumtrol.uk/blighter-restrictor</a> (coming soon to Microsoft Store as well).</p>
+</li>
+<li>
+<p>If you downloaded, either open the file through the browser, this might complain about security but if you downloaded from <a href="https://software.sumtrol.uk/blighter-restrictor/">https://software.sumtrol.uk/blighter-restrictor/</a> that is the official site, so should be ok. You’re done with this part. You can start it and have a look around but without the child component you can’t do anything.</p>
+</li>
+</ol>
+<p>If you downloaded and the browser didn’t want to run the downloaded file navigate to where it downloaded to, probably “Downloads” and double click the EXE file. It will be called something like “BlighterRestrictor-Setup-1.4.8.exe”, the version may differ.</p>
+<h5 id="child-app">Child App</h5>
+<p>This is a bit more involved and some steps must be done correctly.</p>
+<ol>
+<li>
+<p>You must have your own account on the child’s system with administrator privileges. Create this first if you do not have one. If unsure how, consult your friendly AI or search engine. Do not go further unless you have this as a mistake may lock out the PC without it.</p>
+</li>
+<li>
+<p>If your child's account is an administrator account, I recommend you downgrade it to standard. Consult if you don't know how. The software will still work either way but if the child has administrator privileges they may either subvert or remove the software.</p>
+</li>
+<li>
+<p>Download &quot;BlighterChild-Setup-1.4.8.exe&quot; or later version onto the child system using your administrator account.</p>
+</li>
+<li>
+<p>Double click it to install. Select buttons to start the install. If you get warnings it's ok provided you have downloaded from  <a href="https://software.sumtrol.uk/blighter-restrictor">https://software.sumtrol.uk/blighter-restrictor</a> or somewhere you confidently trust.</p>
+</li>
+<li>
+<p>There are all sorts of dialogue boxes Windows can throw up with various warnings, below shows some (the exact warnings may differ slightly). If it came from a trusted source, work your way through telling them to run:</p>
+<figure class="shot"><img src="../../assets/img/Windows-Child-Install-1.webp" alt="Windows security warning when running the child installer" width="400" loading="lazy"></figure></li>
+<li>You may get a Microsoft SmartScreen warning as below if you run the install straight from the browser instead of clicking on the setup program via the filesystem:<figure class="shot"><img src="../../assets/img/smartscreen1.webp" alt="SmartScreen Image" width="500" loading="lazy"></figure></li>
+<li>If you receive the above warning click &quot;More info&quot; to be able to progress. The screen below will appear allowing you to select run:<figure class="shot"><img src="../../assets/img/smartscreen2.webp" alt="SmartScreen Image" width="500" loading="lazy"></figure></li>
+<li>After the above screen you should finally have reached the first actual app install screen, this gives a warning to install the parent app first. It's not essential really just easier:<figure class="shot"><img src="../../assets/img/warning1.webp" alt="Setup asking whether the parent app is already installed" width="400" loading="lazy"></figure></li>
+<li>The following dialogue box asks you to agree to the licence. It's opensource &amp; free but you must agree to the terms of use. This says some important things for me as the copyright holder. I am providing this version free. You may redistribute it free or even charge for it but there are restrictions you must comply with. But yes you can give it to friends etc:<figure class="shot"><img src="../../assets/img/licence.webp" alt="Licence agreement screen" width="400" loading="lazy"></figure></li>
+<li>The next screen below requires you to select the child’s logon account name from the drop down box:<figure class="shot"><img src="../../assets/img/install1.webp" alt="Choosing the child's account" width="400" loading="lazy"></figure></li>
+<li>The next screen, below, sets up a special admin account on the child's system, called &quot;blighter&quot;. You need to supply a password. If you have installed this app before, it will offer to re-use the existing password as the example below does. If you untick the box you can change the password:<figure class="shot"><img src="../../assets/img/install2.webp" alt="Setting the password for the blighter account" width="400" loading="lazy"></figure></li>
+<li>Next the final screen will give you the IP address of the child's system. This should look something like the example below. The address should be something called an RFC1918 non-Internet routed address within your home network. If that makes no sense to you, look it up online or just write the address down. You may need it to link this system to your parent app:<figure class="shot"><img src="../../assets/img/finish.webp" alt="Final screen showing the child PC's address" width="400" loading="lazy"></figure></li>
+<li>You should now have both apps installed. Time to connect them together so you can control the child's system from yours. The next task is to &quot;add children&quot; or rather make the connection to the systems you installed the child app on.</li>
+</ol>
+<p>In the panel on the left, you will see a button labelled &quot;Add&quot; towards the bottom. Click &quot;Add&quot; and follow <a href="#add-a-child">Add a child</a> below.</p>
+<h4 id="installation-details---ubuntu-2604">Installation Details - Ubuntu 26.04</h4>
+<p>This isn't going to be detailed at all. The install on Linux, or Ubuntu 26.04 to be specific, is easier and I will assume the user knows a bit about computers as well</p>
+<h5 id="parent-app">Parent App</h5>
+<p>This is real simple. Download from <a href="https://software.sumtrol.uk/blighter-restrictor">Blighter Restrictor Website</a>. Use apt to install from a terminal using your normal account:</p>
+<pre><code>  sudo apt install ./blighter-restrictor_&lt;version&gt;_all.deb
+</code></pre>
+<p>You should now have the parent app installed and an icon installed in the window manager. You may also launch from a terminal using the command: <code>blighter-restrictor</code>.</p>
+<h5 id="child-app-1">Child App</h5>
+<p>This is for the rare cases where your child is using Ubuntu 26.04.
+Download the child app from <a href="https://software.sumtrol.uk/blighter-restrictor">Blighter Restrictor Website</a> again. Using apt from your own account and answering the questions it will ask:</p>
+<pre><code>sudo apt install ./blighter-child_&lt;version&gt;_all.deb
+</code></pre>
+<p>This unlike Windows, should be reasonably quick as some of the components required will already be present on Linux. You can now move back to the parent app and link to the child app. If you look at the lower left hand side on the parent app you should see a button labelled &quot;Add&quot;. That adds a link to a child app.</p>
+<h3 id="using-the-application">Using the application</h3>
+<p>This is nearly all about using the parent app, the child just obeys the parent. Wouldn't that be nice in real life!</p>
+<h4 id="managing-connections">Managing Connections</h4>
+<h5 id="add-a-child">Add a child</h5>
+<p>On first use, you need to connect each child to the parent app. This is just authenticating the parent on the child so that you can pass instructions to your child's system and receive data from them. You can add any reasonable number of children and have multiple parents.</p>
+<p>You will see on the left side an empty panel and below it some buttons, including an &quot;Add&quot; button. Press the &quot;Add&quot; button and a dialogue box will pop up like the one below:</p>
+<figure class="shot"><img src="../../assets/img/AddChild.webp" alt="Add Child Dialogue Box" width="400" loading="lazy"></figure>
+<p>Enter as follows:</p>
+<ul>
+<li>&quot;Child's name&quot;: This can be anything you like, name, nickname, PC name, just an identifier.</li>
+<li>&quot;PC address&quot;: This is the address presented at the end of the child app install. If you didn't record it, don't worry, try pressing &quot;Find PCs...&quot; button. With luck it will find it anyway. It only finds PCs with the child app correctly installed.</li>
+<li>&quot;Child username&quot;: This has to be exactly the name used for the child's account on their system</li>
+<li>&quot;Admin login&quot;: is prefilled with the default used during child install; &quot;blighter&quot;. Accept this unless you changed it.</li>
+<li>&quot;Admin password&quot;: This was the one set during child app install for use only by this application.</li>
+<li>&quot;SSH port&quot;: This will default to 22, unless you really know what you are doing leave default.</li>
+</ul>
+<p>You should &quot;Test connection&quot; before you save to be sure it can connect &amp; finally save it.</p>
+<h5 id="edit-a-child">Edit a child</h5>
+<p>Not much to say here, it pops up the same dialogue box so you can change or correct settings. It is possible you will lose connection due to the child's address changing, this happens infrequently. Many home routers, especially when a system has not connected to WiFi for a while (days or weeks), will give them a different address when they return. You can use &quot;Find PCs...&quot; to locate it again. There are other ways and ways to stop routers re-assigning addresses but that's not for this document. You can look them up online.</p>
+<h5 id="remove-test-reconnect-log-out">Remove, Test, Reconnect, Log out.</h5>
+<p>They do what they say on the tin. Not sure why you would ever use &quot;Log out&quot; but you can. It logs out the connection between child &amp; parent apps. It does not log you, personally, out of anything.</p>
+<p>Reconnect dialogue:</p>
+<figure class="shot"><img src="../../assets/img/reconnect.webp" alt="Reconnect To Child Dialogue Box" width="400" loading="lazy"></figure>
+<h5 id="child-connected-and-tested">Child connected and tested!</h5>
+<p>You are now ready to use the app.</p>
+<h2 id="using-blighter-restrictor">Using Blighter Restrictor</h2>
+<p>Blighter Restrictor's GUI works using tabs or pages for different functions; Filters, Controls, Activity &amp; PC.
+When you switch child or page on the parent app, sometimes it needs to go and fetch data from the child. This can take a few seconds, please allow up to approximately 10 secs. Similarly setting data back on the child may require a few seconds.</p>
+<h3 id="filters">Filters</h3>
+<figure class="shot"><img src="../../assets/img/Filters_V1.4.7.webp" alt="Web filters page" loading="lazy"></figure>
+<p>Here you can decide what web sites your child can access.</p>
+<p>Across the top of the page are 3 check boxes that provide or not, special access.</p>
+<ol>
+<li><strong>Allow Discord</strong> A lot of children use this to communicate with friends by text, voice and video. Discord uses a lot of different ways to do this hence it is easier to use a single check box than trying to change all the channels individually.</li>
+<li><strong>Block Opera</strong> Opera browser provides a free VPN which can bypass Blighter so this blocks the download and use of Opera. Most VPNs require payment so we have assumed that if you have paid you know VPN capability and don't want to control your child's Internet access.</li>
+<li><strong>Home network access</strong> You almost certainly want this checked to allow your child to access other equipment on your home network such as printers or storage devices. However, you may want to stop a young child using whole reams of paper.
+The use current network button just refills the current network address if it has been changed or lost.</li>
+</ol>
+<h4 id="web-filtering">Web Filtering</h4>
+<p>Here you control access to web sites. Blighter tries to force all web site access through a digital filter that you control. You can only block on whole web sites according to their domain name. The domain name is the www.website.com piece of the url. This version of Blighter cannot see which actual pages are being accessed from the site. The Pro version will.</p>
+<h5 id="block-all-or-allow-all">Block all or Allow all</h5>
+<p>The next row contains 2 radio buttons to either block all or allow all. The web filter can work in 2 modes. In block all mode you add a small number of web sites that you allow access to. In allow all, the reverse, you allow all websites except for a few that are blocked.</p>
+<h5 id="how-the-lists-of-web-sites-or-domains-works">How the lists of web sites or domains works</h5>
+<p>To add a domain or website you enter the name such as .example.com The leading dot &quot;.&quot; is important. That tells the filter to not only block (or allow subject to mode) https://example.com but also https://www.example.com and https://www.subsite.example.com etc.</p>
+<p>Using www.example.com would block (or allow) only https://www.example.com It would not affect https://www.subsite.example.com</p>
+<p>When ready you press the &quot;Apply to PC&quot; button at the bottom right and the restrictions are sent to the child's system. The other buttons are self-explanatory.</p>
+<h3 id="controls">Controls</h3>
+<p>This is quite a big &amp; busy screen. It provides some quick blunt controls, a means of scheduling access and the ability to log the child's system out or shut it down and what sort of warnings you may want sent to them.</p>
+<figure class="shot"><img src="../../assets/img/Controls_V1.4.7.webp" alt="Controls Page" loading="lazy"></figure>
+<p>The button at the top &quot;Read from PC&quot; should be clicked to ensure you have the latest data. As this app may be used by multiple parents and guardians the state may have been altered from another system.</p>
+<p>The top panel, &quot;Internet access&quot; provides a choice of filtered, block all &amp; open all. These are different from the effect on the prior Filters page. On this page they are fast blunt switches.</p>
+<ul>
+<li><strong>Filtered:</strong> This really just means the access control is based on that prior &quot;Filters&quot; page.</li>
+<li><strong>Block all:</strong> Blocks every website and Discord. The home network (printers, storage etc.) follows the &quot;Home network access&quot; tick box on the Filters page: ticked, it stays available; unticked, it is blocked too. Either way the parent app can always reach the child's PC, so you don't lose control.</li>
+<li><strong>Open all:</strong> This literally opens everything, no filtering or restrictions</li>
+</ul>
+<p>Next panel down is, <strong>&quot;Login times&quot;</strong>. This allows you to set times when the child can use the computer. Outside the times set they are immediately either logged out or the PC shutdown. If they are using the PC as they approach the end of scheduled time you can choose to set warnings prior to them being logged out. You can also override the current day's schedule as a one-off.</p>
+<p>The green lines are just a visualisation showing when logon will succeed.</p>
+<p>Down to the next panel, <strong>&quot;PC clock&quot;</strong>, this allows you to force the child's PC clock to roughly align with yours, give or take 2 mins. This is to ensure the child cannot avoid lock out to schedule by changing the clock. Also, if their clock has just accidentally gone wrong it prevents them being locked out when they shouldn't be.</p>
+<p>The final panel, <strong>&quot;This PC&quot;</strong>, allows you to force an ad-hoc logout, restart or shutdown. Maybe you agreed they should finish early that day and didn't change the scheduled time.</p>
+<h3 id="activity">Activity</h3>
+<p>The activity page shows you which Internet sites your child is visiting.</p>
+<figure class="shot"><img src="../../assets/img/Blocked_V1.4.7.webp" alt="Activity page showing sites the child has visited" loading="lazy"></figure>
+<p>You can select how much of the access log from the child PC is loaded to your PC. The text lines highlighted in red are where the child tried to access sites you blocked using the Filters page. The normal black font shows sites that the child can reach. If you decide one needs to be added to the Filters, simply right click on it and a context menu will appear.</p>
+<h3 id="pc">PC</h3>
+<p>This page simply provides some status information on the child's PC, it also shows the raw content of the config files on the child's PC. This is what is actually used by the services on the child PC. It is of little use unless you are in touch with your geek side:</p>
+<figure class="shot"><img src="../../assets/img/PC_V1.4.7.webp" alt="Image showing PC status page" loading="lazy"></figure>
+<p>If you're wondering what &quot;Squid&quot; is, it's the web proxy service that sits between the child user and the Internet and allows monitor &amp; control of access.</p>
+<h2 id="upgrades">Upgrades</h2>
+<p>You should, mistakes and omissions excepted, be able to upgrade simply by running the later setup and install packages. The upgrades will use existing configurations so you won't need to set everything up again.</p>
+<h2 id="geeky-stuff">Geeky stuff</h2>
+<p>If you have a bit of knowledge of operating systems it is possible to install upgrades on the child systems remotely. It is likely possible on Linux to perform the first install too. Windows not so often as a functioning SSH setup is required. If it is not installed it will be after the first attended install.</p>
+<p>Once you have SSH you can install using SCP &amp; SSH terminal.</p>
+<h3 id="windows-cli-commands">Windows CLI commands:</h3>
+<hr />
+<p>It's possible to perform a remote upgrade of the child app onto Windows. You could do the first install remotely if you already have the means to run commands on the child's system. However, to perform remote first install, you must provide all the information it requires.</p>
+<p>First move the new setup executable onto the Windows machine, use scp or whatever works for you. Then use this command:</p>
+<h4 id="blighterchild-setup-148exe"><code>BlighterChild-Setup-1.4.8.exe</code></h4>
+<p>Without options it asks its questions on screen. For a silent install:</p>
+<pre><code>BlighterChild-Setup-1.4.8.exe /VERYSILENT /SUPPRESSMSGBOXES /CHILD=&lt;username&gt;
+                              [/KEEPPASSWORD] [/NOPRIVATE] [/REPLACESQUID]
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/CHILD=&lt;username&gt;</td>
+<td>The child's account. Required for a silent install</td>
+</tr>
+<tr>
+<td>/KEEPPASSWORD</td>
+<td>Keeps the existing <code>blighter</code> password. This is what happens anyway on an upgrade, unless BLIGHTER_ADMIN_PASSWORD is set. Not for a first install, as there is no password to keep</td>
+</tr>
+<tr>
+<td>/NOPRIVATE</td>
+<td>Does not mark the home network as Private. By default a Public network is changed to Private, which the parent app needs to connect</td>
+</tr>
+<tr>
+<td>/REPLACESQUID</td>
+<td>Replaces a Squid proxy that another program installed, after saving its settings. By default setup stops and changes nothing if it finds one. Not needed to upgrade Blighter's own Squid</td>
+</tr>
+</tbody>
+</table></div>
+<p>These four are Blighter's own and only work with a silent install. A new <code>blighter</code> account takes its password from BLIGHTER_ADMIN_PASSWORD.</p>
+<h4 id="standard-installer-options">Standard installer options</h4>
+<p>Both are Inno Setup installers, so they also accept its standard options. The useful ones are /SILENT, /VERYSILENT, /SUPPRESSMSGBOXES, /NORESTART and /LOG=&quot;&lt;file&gt;&quot;. These belong to Inno Setup, not Blighter.</p>
+<h4 id="blighter-child-options">Blighter child options</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>If you leave it out</th>
+<th>If you add it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/KEEPPASSWORD</td>
+<td>The blighter password is set from the BLIGHTER_ADMIN_PASSWORD environment variable. If that isn't set, an existing account keeps its password, but a new install stops with an error</td>
+<td>An existing blighter account keeps its password</td>
+</tr>
+<tr>
+<td>/NOPRIVATE</td>
+<td>A network Windows calls Public is changed to Private, which the parent app needs to connect</td>
+<td>The network is left as it is</td>
+</tr>
+<tr>
+<td>/REPLACESQUID</td>
+<td>If another program installed Squid, setup stops and changes nothing</td>
+<td>That Squid is replaced, after its settings are saved</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="a-typical-silent-upgrade-would-use">A typical silent upgrade would use:</h5>
+<p><strong>NOTE:- The install can take quite a while and no progress is shown, up to 15 mins is possible:</strong></p>
+<p>In PowerShell, from the folder holding the setup file. Keep the connection open until it finishes; <code>0</code> means success.</p>
+<pre><code>(Start-Process .\BlighterChild-Setup-1.4.8.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CHILD=&lt;username&gt; /KEEPPASSWORD' -Wait -PassThru).ExitCode
+</code></pre>
+<h5 id="a-typical-remote-first-install">A typical remote first install:</h5>
+<p>You will need existing terminal access (or of course it could be done over VNC or RDP) to access the child machine. The following is a potential example, using powershell, note the password for the blighter account is passed as an environment variable. <strong>NOTE:- The install can take quite a while and no progress is shown, up to 30 mins is possible:</strong></p>
+<pre><code>$env:BLIGHTER_ADMIN_PASSWORD = Read-Host &quot;Password for blighter&quot;
+(Start-Process .\BlighterChild-Setup-1.4.8.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CHILD=&lt;username&gt;' -Wait -PassThru).ExitCode
+Remove-Item Env:BLIGHTER_ADMIN_PASSWORD
+</code></pre>
+<hr />
+<h5 id="double-click-tools---its-all-gone-horribly-wrong-on-the-child">Double-click tools - &quot;It's all gone horribly wrong on the child!&quot;</h5>
+<p>If for some reason you can't use the parent app, here are some commands that may be useful to recover the child system.
+The commands are located in C:\ProgramData\BlighterChild folder. There are other commands in there that are used in operation but not described here.</p>
+<p>These ask for administrator rights themselves and take no options.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Blighter-Details.cmd</code></td>
+<td>Menu: shows the address, repairs the connection, changes the password</td>
+</tr>
+<tr>
+<td><code>Blighter Open All.cmd</code></td>
+<td>Opens all access, like open all on the controls tab of the parent app</td>
+</tr>
+<tr>
+<td><code>Blighter Filtered.cmd</code></td>
+<td>Sets child state as &quot;filtered&quot; on the controls tab of the parent app</td>
+</tr>
+<tr>
+<td><code>Remove Blighter Child.cmd</code></td>
+<td>Removes the Blighter Child app</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="linux-cli-commands">Linux CLI commands</h3>
+<p>Generally the Linux processes are more reliable but there are similar commands</p>
+<h4 id="blighter-setup"><code>blighter-setup</code></h4>
+<pre><code>sudo blighter-setup &lt;child-username&gt; [--no-discord] [--replace-squid]
+sudo blighter-setup --details
+sudo blighter-setup --password
+sudo blighter-setup --remove [--yes]
+sudo blighter-setup --banner
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;child-username&gt;</code></td>
+<td>Sets up this PC for that account. Safe to run again</td>
+</tr>
+<tr>
+<td><code>--no-discord</code></td>
+<td>Blocks Discord. Without it, a new setup allows Discord and a repeat run keeps the earlier choice</td>
+</tr>
+<tr>
+<td><code>--no-voice</code></td>
+<td>Older name for <code>--no-discord</code></td>
+</tr>
+<tr>
+<td><code>--replace-squid</code></td>
+<td>Replaces a Squid configuration made by something else without asking</td>
+</tr>
+<tr>
+<td><code>--details</code></td>
+<td>Shows the address for the parent app, then checks and repairs the connection</td>
+</tr>
+<tr>
+<td><code>--password</code></td>
+<td>Changes the <code>blighter</code> account's password</td>
+</tr>
+<tr>
+<td><code>--remove</code></td>
+<td>Removes Blighter, asking questions as it goes</td>
+</tr>
+<tr>
+<td><code>--remove --yes</code></td>
+<td>Removes Blighter without asking. <code>--yes</code> must come second</td>
+</tr>
+<tr>
+<td><code>--banner</code></td>
+<td>Rewrites the SSH banner and SSH settings. Used by package upgrades</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="blighter-firewall"><code>blighter-firewall</code></h4>
+<pre><code>sudo blighter-firewall start|restart|stop|status
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td>Applies the child's firewall rules</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>Same as <code>start</code></td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>Removes the rules. The child can then bypass Squid until it is started again</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Lists the rules in force</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="services">Services</h4>
+<p>These are standard <code>systemctl</code> names, useful for checking:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blighter-firewall.service</code></td>
+<td>Runs <code>blighter-firewall start</code> at boot</td>
+</tr>
+<tr>
+<td><code>blighter-login.timer</code></td>
+<td>Runs <code>blighter-apply tick</code> every minute</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p class="tech-link"><a href="../documentation/">Back to Documentation</a></p>
+</div></div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Free software by Ian Packer.</span>
+    <span><a href="../../about/" data-about>About and contact</a></span>
+  </div>
+</footer>
+</body>
+</html>

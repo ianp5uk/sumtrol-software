@@ -249,6 +249,17 @@ th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(
 th { color: var(--muted); font-weight: 600; }
 .table-wrap { overflow-x: auto; }
 
+/* User manual: deeper headings, a longer contents list, long commands in tables */
+.manual > h2:first-child { margin-top: 0; }
+.manual h2, .manual h3, .manual h4, .manual h5 { scroll-margin-top: 1rem; }
+.manual h2 { font-size: 1.6rem; margin-top: 3rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+.manual h3 { font-size: 1.3rem; margin-top: 2.25rem; }
+.manual h4, .manual h5, .manual h6 { font-size: 1.1rem; line-height: 1.25; margin: 1.75rem 0 0.5em; }
+.manual h5, .manual h6 { font-size: 1rem; }
+.manual hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.manual .shot { margin: 0.75rem 0 1.5rem; }
+.toc .sub a { padding-left: 1.75rem; font-size: 0.9rem; }
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.9rem; }
 .site-footer .wrap { padding-top: 1.25rem; padding-bottom: 1.25rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -259,7 +270,7 @@ th { color: var(--muted); font-weight: 600; }
   .layout { grid-template-columns: 1fr; gap: 0.5rem; }
   .toc { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1rem; }
   .toc ol { border-left: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-  .toc a { padding: 0.2rem 0; border-left: 0; margin: 0; }
+  .toc a, .toc .sub a { padding: 0.2rem 0; border-left: 0; margin: 0; }
   .app-hero .app-icon { width: 64px; height: 64px; border-radius: 14px; }
   .site-nav a { margin-left: 0.75rem; }
 }

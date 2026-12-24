@@ -15,6 +15,8 @@ index.html                      Home: one card per app
 about/index.html                About and contact
 <app>/index.html                App page for non-technical users
 <app>/technical/index.html      Technical page (only place linking to the repository)
+blighter-restrictor/user-manual/  User_Manual.md (edit this) and the page made from it
+tools/build_manual.py           Makes the manual's page: run after editing User_Manual.md
 404.html                        Shown for addresses that don't exist
 assets/css/site.css             All styling, light and dark colours
 assets/js/site.js               Light/Dark/System switch, "recommended download" hint
