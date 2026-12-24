@@ -58,7 +58,7 @@ A “Pro” version is in development that will lift some of the limitations and
 
 ## Overview & Installation Brief
 
-You can download all the component apps from [https://software.sumtrol.uk/blighter-restrictor/](https://software.sumtrol.uk/blighter-restrictor/). The parent app is also coming soon to Microsoft Store.
+You can download all the component apps from [https://software.sumtrol.uk/blighter-restrictor/](https://software.sumtrol.uk/blighter-restrictor/). The Windows parent app is also available from [Microsoft Store](https://apps.microsoft.com/detail/9p8w64wnmh63). The child app is not in the Store, so always download that from the website.
 
 It is recommended that you install the parent application first. This isn’t a show stopper but it ensures you are ready to control the child’s system as soon as you have installed that.
 
@@ -78,9 +78,9 @@ Move back to the parent app and now add the child’s system to your interface u
 
 This is easy. Install on your machine, any type of account should work fine. You just install it nothing much to do.
 
-1. Download from [https://software.sumtrol.uk/blighter-restrictor](https://software.sumtrol.uk/blighter-restrictor) (coming soon to Microsoft Store as well).
+1. Download from [https://software.sumtrol.uk/blighter-restrictor](https://software.sumtrol.uk/blighter-restrictor) or install it directly from [Microsoft Store](https://apps.microsoft.com/detail/9p8w64wnmh63).
 
-2. If you downloaded, either open the file through the browser, this might complain about security but if you downloaded from [https://software.sumtrol.uk/blighter-restrictor/](https://software.sumtrol.uk/blighter-restrictor/) that is the official site, so should be ok. You’re done with this part. You can start it and have a look around but without the child component you can’t do anything.
+2. If you installed from Microsoft Store it should be ready. If you downloaded, either open the file through the browser, this might complain about security but if you downloaded from [https://software.sumtrol.uk/blighter-restrictor/](https://software.sumtrol.uk/blighter-restrictor/) that is the official site, so should be ok. You’re done with this part. You can start it and have a look around but without the child component you can’t do anything.
 
 If you downloaded and the browser didn’t want to run the downloaded file navigate to where it downloaded to, probably “Downloads” and double click the EXE file. It will be called something like “BlighterRestrictor-Setup-1.4.8.exe”, the version may differ.
 
